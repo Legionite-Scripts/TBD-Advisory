@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TBD Advisory Limited — Capital, Strategy, Cross-Border Intelligence</title>
+<meta name="description" content="Independent advisory firm delivering capital, strategy, and cross-border intelligence to enterprises and multinationals." />
+<meta name="theme-color" content="#0E1726" />
+<link rel="canonical" href="https://tbd.example/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TBD Advisory Limited" />
+<meta property="og:url" content="https://tbd.example/" />
+<meta property="og:title" content="TBD Advisory Limited" />
+<meta property="og:description" content="Independent advisory firm delivering capital, strategy, and cross-border intelligence to enterprises and multinationals." />
+<meta property="og:image" content="https://tbd.example/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TBD Advisory Limited" />
+<meta name="twitter:description" content="Independent advisory firm delivering capital, strategy, and cross-border intelligence to enterprises and multinationals." />
+<meta name="twitter:image" content="https://tbd.example/assets/og-image.png" />
+
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ════════════════════════════════════════════════════════
+   MERIDIAN — design tokens
+   ════════════════════════════════════════════════════════ */
+:root{
+  --night:#0E1726;      /* deep slate-navy: strip, hero, corridors, footer */
+  --night-2:#152134;    /* raised surface on night */
+  --chalk:#E9EAE6;      /* cool chalk: body sections */
+  --chalk-2:#DFE0DA;    /* recessed surface on chalk */
+  --ink:#131619;        /* text on chalk */
+  --petrol:#0F6F6C;     /* accent */
+  --petrol-lt:#4FA9A4;  /* accent on night */
+  --up:#3E9B76;
+  --down:#C4574A;
+
+  --rule-night:rgba(233,234,230,.14);
+  --rule-chalk:rgba(19,22,25,.14);
+  --mute-night:rgba(233,234,230,.55);
+  --mute-chalk:rgba(19,22,25,.58);
+
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  --gut:clamp(20px,5vw,72px);
+  --maxw:1360px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+section[id]{scroll-margin-top:88px}
+body{
+  margin:0;background:var(--chalk);color:var(--ink);
+  font-family:var(--body);font-weight:300;
+  font-size:clamp(16px,1.05vw,18px);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+
+/* ── shared layout ───────────────────────────────────── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(72px,9vw,140px)}
+.band--night{background:var(--night);color:var(--chalk)}
+.band--chalk{background:var(--chalk);color:var(--ink)}
+
+/* meridian verticals — the structural motif */
+.meridian-field{position:relative;overflow:hidden}
+.meridian-field > .wrap{position:relative;z-index:2}
+.meridians{position:absolute;inset:0;z-index:1;pointer-events:none;
+  display:grid;grid-template-columns:repeat(6,1fr);max-width:var(--maxw);
+  margin-inline:auto;padding-inline:var(--gut)}
+.meridians span{border-left:1px solid var(--rule-night)}
+.meridians span:first-child{border-left:0}
+.band--chalk .meridians span{border-left-color:rgba(19,22,25,.07)}
+
+/* ── type roles ──────────────────────────────────────── */
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase}
+.tag--accent{color:var(--petrol)}
+.band--night .tag--accent{color:var(--petrol-lt)}
+
+.h-xl{font-family:var(--display);font-weight:800;
+  font-size:clamp(2.45rem,5.4vw,4.6rem);line-height:.99;letter-spacing:-.035em;margin:0}
+.h-lg{font-family:var(--display);font-weight:600;
+  font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.04;letter-spacing:-.028em;margin:0}
+.h-md{font-family:var(--display);font-weight:600;
+  font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.14;letter-spacing:-.02em;margin:0}
+.lede{font-size:clamp(1.1rem,1.5vw,1.32rem);line-height:1.55;max-width:62ch}
+.prose p{margin:0 0 1.15em}
+.prose p:last-child{margin-bottom:0}
+.muted{color:var(--mute-chalk)}
+.band--night .muted{color:var(--mute-night)}
+
+/* ════════════════════════════════════════════════════════
+   SIGNATURE — meridian strip (live clocks) + market strip
+   ════════════════════════════════════════════════════════ */
+.strip{background:var(--night);color:var(--chalk);font-family:var(--mono);
+  font-size:11px;position:relative;z-index:60}
+.strip__row{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);
+  padding-block:9px;overflow-x:auto;scrollbar-width:none}
+.strip__row::-webkit-scrollbar{display:none}
+.strip__row + .strip__row{border-top:1px solid var(--rule-night)}
+
+.clock{display:flex;align-items:baseline;gap:8px;flex:0 0 auto;position:relative;padding-left:14px}
+.clock::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--rule-night)}
+.clock--day::before{background:var(--petrol-lt);box-shadow:0 0 0 3px rgba(79,169,164,.16)}
+.clock__city{letter-spacing:.2em;color:rgba(233,234,230,.45)}
+.clock__time{font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.clock--home .clock__city{color:var(--petrol-lt)}
+
+.quote{display:flex;align-items:baseline;gap:8px;flex:0 0 auto}
+.quote__sym{letter-spacing:.18em;color:rgba(233,234,230,.42)}
+.quote__px{font-variant-numeric:tabular-nums;color:rgba(233,234,230,.86)}
+.quote__ch{font-variant-numeric:tabular-nums;color:rgba(233,234,230,.3)}
+.quote__ch.is-up{color:var(--up)}
+.quote__ch.is-down{color:var(--down)}
+.strip__note{margin-left:auto;flex:0 0 auto;padding-left:24px;
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,234,230,.28)}
+
+/* ── navigation ──────────────────────────────────────── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,23,38,.94);
+  backdrop-filter:blur(10px);color:var(--chalk);border-bottom:1px solid var(--rule-night)}
+.nav__in{display:flex;align-items:center;gap:24px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:0 0 auto}
+.brand__mark{width:32px;height:32px;flex:0 0 auto}
+.brand__txt{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.01em;line-height:1}
+.brand__sub{font-family:var(--mono);font-size:8px;letter-spacing:.26em;
+  color:var(--petrol-lt);margin-top:4px;text-transform:uppercase}
+.nav__links{display:flex;gap:clamp(16px,2.2vw,32px);margin-left:auto;align-items:center}
+.nav__links a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;text-decoration:none;color:rgba(233,234,230,.62);
+  padding-block:4px;transition:color .18s}
+.nav__links a:hover,.nav__links a:focus-visible{color:var(--chalk)}
+.btn{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;text-decoration:none;padding:11px 20px;
+  border:1px solid var(--petrol-lt);color:var(--petrol-lt);
+  transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--petrol-lt);color:var(--night)}
+.btn--solid{background:var(--petrol);border-color:var(--petrol);color:var(--chalk)}
+.btn--solid:hover,.btn--solid:focus-visible{background:transparent;color:var(--petrol)}
+.nav__toggle{display:none;margin-left:auto;background:none;border:1px solid var(--rule-night);
+  color:var(--chalk);font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;padding:9px 13px;cursor:pointer}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{background:var(--night);color:var(--chalk);padding-block:clamp(64px,10vw,132px) clamp(48px,6vw,80px)}
+.hero__grid{display:grid;grid-template-columns:1fr;gap:clamp(32px,4vw,56px)}
+.hero h1{max-width:21ch}
+.hero h1 em{white-space:nowrap}
+.hero__kicker{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:26px}
+.hero__kicker .rule{flex:1;height:1px;background:var(--rule-night);max-width:180px}
+.hero h1 em{font-family:var(--body);font-style:italic;font-weight:300;
+  letter-spacing:-.01em;color:var(--petrol-lt)}
+.hero__lede{margin-top:30px;color:rgba(233,234,230,.72)}
+.hero__cta{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px}
+
+.stats{margin-top:clamp(52px,7vw,84px);border-top:1px solid var(--rule-night);
+  display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:26px clamp(10px,1.6vw,24px) 0 0;border-right:1px solid var(--rule-night)}
+.stat:last-child{border-right:0}
+.stat__n{font-family:var(--display);font-weight:600;
+  font-size:clamp(2rem,4vw,3.2rem);line-height:1;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums}
+.stat__n sup{font-size:.42em;vertical-align:super;color:var(--petrol-lt);margin-left:.06em}
+.stat__l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(233,234,230,.42);margin-top:12px;line-height:1.5}
+
+/* ── section header ──────────────────────────────────── */
+.sec-head{display:grid;grid-template-columns:1fr;gap:8px;
+  padding-bottom:26px;margin-bottom:clamp(38px,4.5vw,60px);
+  border-bottom:1px solid var(--rule-chalk)}
+.band--night .sec-head{border-bottom-color:var(--rule-night)}
+
+/* ── the firm ────────────────────────────────────────── */
+.firm{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,64px)}
+.firm__pull{font-family:var(--display);font-weight:600;
+  font-size:clamp(1.4rem,2.5vw,2.15rem);line-height:1.12;letter-spacing:-.028em}
+.firm__pull span{color:var(--petrol)}
+.marks{margin-top:36px;display:grid;gap:1px;background:var(--rule-chalk);
+  border:1px solid var(--rule-chalk)}
+.mark{background:var(--chalk);padding:20px 22px}
+.mark dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--petrol)}
+.mark dd{margin:8px 0 0;font-size:.96rem;line-height:1.5;color:var(--mute-chalk)}
+
+/* ── practice rows ───────────────────────────────────── */
+.practice{border-top:1px solid var(--rule-chalk)}
+.prow{border-bottom:1px solid var(--rule-chalk);position:relative}
+.prow__btn{width:100%;background:none;border:0;padding:clamp(22px,2.6vw,32px) 0;
+  display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,40px);
+  align-items:baseline;text-align:left;cursor:pointer;color:inherit;font:inherit;
+  transition:padding-left .28s ease}
+.prow__btn:hover,.prow__btn:focus-visible{padding-left:clamp(8px,1.4vw,18px)}
+.prow__ref{font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--petrol);padding-top:.55em}
+.prow__ttl{font-family:var(--display);font-weight:600;
+  font-size:clamp(1.35rem,2.9vw,2.3rem);line-height:1.06;letter-spacing:-.03em}
+.prow__mk{width:20px;height:20px;flex:0 0 auto;position:relative;align-self:center;
+  transition:transform .3s ease}
+.prow__mk::before,.prow__mk::after{content:"";position:absolute;background:var(--ink);
+  transition:opacity .3s ease}
+.prow__mk::before{left:0;right:0;top:9.5px;height:1px}
+.prow__mk::after{top:0;bottom:0;left:9.5px;width:1px}
+.prow[data-open="true"] .prow__mk{transform:rotate(90deg)}
+.prow[data-open="true"] .prow__mk::before{opacity:0}
+.prow__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s ease}
+.prow[data-open="true"] .prow__body{grid-template-rows:1fr}
+.prow__inner{overflow:hidden}
+.prow__pad{padding:0 0 clamp(26px,3vw,38px);display:grid;
+  grid-template-columns:1fr;gap:clamp(18px,3vw,44px)}
+.prow__pad p{margin:0;max-width:56ch;color:var(--mute-chalk)}
+.prow__list{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.prow__list li{font-family:var(--mono);font-size:11px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--mute-chalk);
+  padding-left:16px;position:relative;line-height:1.45}
+.prow__list li::before{content:"";position:absolute;left:0;top:.52em;
+  width:7px;height:1px;background:var(--petrol)}
+
+/* ── corridors (signature diagram) ───────────────────── */
+.corr{display:grid;grid-template-columns:1fr;gap:clamp(30px,4vw,56px);align-items:center}
+.corr__fig{width:100%}
+.corr__fig .arc{fill:none;stroke:var(--petrol-lt);stroke-width:1;opacity:.5;
+  stroke-dasharray:5 7;animation:flow 5.5s linear infinite}
+.corr__fig .arc:nth-child(2){animation-duration:6.6s}
+.corr__fig .arc:nth-child(3){animation-duration:7.4s}
+.corr__fig .arc:nth-child(4){animation-duration:8.2s}
+.corr__fig .arc:nth-child(5){animation-duration:6s}
+@keyframes flow{to{stroke-dashoffset:-96}}
+.corr__fig .node{fill:var(--night);stroke:var(--chalk);stroke-width:1}
+.corr__fig .node--home{fill:var(--petrol-lt);stroke:var(--petrol-lt)}
+.corr__fig .base{stroke:var(--rule-night);stroke-width:1}
+.corr__fig text{font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  fill:rgba(233,234,230,.62);text-transform:uppercase}
+.corr__fig text.home{fill:var(--petrol-lt)}
+.corr__cap{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(233,234,230,.34);margin-top:20px;line-height:1.7}
+
+/* ── approach ────────────────────────────────────────── */
+.steps{display:grid;grid-template-columns:1fr;gap:1px;background:var(--rule-chalk);
+  border:1px solid var(--rule-chalk)}
+.step{background:var(--chalk);padding:clamp(24px,2.6vw,34px)}
+.step__n{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--petrol)}
+.step h3{font-family:var(--display);font-weight:600;font-size:1.18rem;
+  letter-spacing:-.02em;margin:16px 0 10px;line-height:1.16}
+.step p{margin:0;font-size:.95rem;line-height:1.55;color:var(--mute-chalk)}
+
+/* ── sectors ─────────────────────────────────────────── */
+.sectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.sectors li{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+  text-transform:uppercase;padding:10px 16px;border:1px solid var(--rule-night);
+  color:rgba(233,234,230,.72);transition:border-color .2s,color .2s}
+.sectors li:hover{border-color:var(--petrol-lt);color:var(--petrol-lt)}
+
+/* ── contact ─────────────────────────────────────────── */
+.contact{display:grid;grid-template-columns:1fr;gap:clamp(32px,4vw,64px)}
+.cdl{margin:0;display:grid;gap:1px;background:var(--rule-chalk);border:1px solid var(--rule-chalk)}
+.cdl > div{background:var(--chalk);padding:20px 22px;display:grid;
+  grid-template-columns:1fr;gap:6px}
+.cdl dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--petrol)}
+.cdl dd{margin:0;font-size:1rem;line-height:1.5}
+.cdl a{text-decoration:none;border-bottom:1px solid var(--rule-chalk);
+  transition:border-color .2s}
+.cdl a:hover,.cdl a:focus-visible{border-bottom-color:var(--petrol)}
+
+/* ── footer ──────────────────────────────────────────── */
+.foot{background:var(--night);color:var(--chalk);padding-block:clamp(48px,6vw,72px) 30px}
+.foot__top{display:grid;grid-template-columns:1fr;gap:32px;
+  padding-bottom:36px;border-bottom:1px solid var(--rule-night)}
+.foot__nav{display:flex;flex-wrap:wrap;gap:18px 28px}
+.foot__nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;text-decoration:none;color:rgba(233,234,230,.55);transition:color .2s}
+.foot__nav a:hover,.foot__nav a:focus-visible{color:var(--chalk)}
+.foot__legal{margin-top:26px;font-family:var(--mono);font-size:10px;line-height:1.9;
+  letter-spacing:.06em;color:rgba(233,234,230,.3);max-width:78ch}
+.foot__base{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(233,234,230,.3)}
+
+/* ── reveal ──────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(18px);
+  transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv[data-d="1"]{transition-delay:.08s}
+.rv[data-d="2"]{transition-delay:.16s}
+.rv[data-d="3"]{transition-delay:.24s}
+
+:focus-visible{outline:2px solid var(--petrol-lt);outline-offset:3px}
+
+/* ── responsive ──────────────────────────────────────── */
+@media (min-width:760px){
+  .sec-head{grid-template-columns:200px 1fr;gap:clamp(24px,3vw,48px);align-items:baseline}
+  .firm{grid-template-columns:1fr 1fr}
+  .marks{grid-template-columns:1fr 1fr}
+  .prow__pad{grid-template-columns:1.35fr 1fr;padding-left:calc(11px + clamp(16px,3vw,40px))}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .contact{grid-template-columns:1fr 1fr}
+  .cdl > div{grid-template-columns:150px 1fr;align-items:baseline;gap:20px}
+  .foot__top{grid-template-columns:1fr 1.4fr;align-items:start}
+}
+@media (min-width:1024px){
+  .corr{grid-template-columns:1.25fr 1fr}
+  .steps{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:759px){
+  .strip__note{display:none}
+  .hero__kicker .rule{display:none}
+  .nav__links{display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:var(--night);border-bottom:1px solid var(--rule-night);
+    padding:8px var(--gut) 20px}
+  .nav__links.open{display:flex}
+  .nav__links a{padding-block:13px;border-bottom:1px solid var(--rule-night);font-size:12px}
+  .nav__links .btn{margin-top:14px;text-align:center;border-bottom:1px solid var(--petrol-lt)}
+  .nav__toggle{display:block}
+  .stat{padding-right:10px}
+  .stat__l{font-size:8.5px;letter-spacing:.1em}
+  .meridians{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SIGNATURE STRIP — live meridians + indicative market data ═══ -->
+<div class="strip">
+  <div class="wrap">
+    <div class="strip__row" id="clockRow" aria-label="Local time across the firm's principal corridors">
+      <div class="clock clock--home" data-tz="Africa/Lagos">
+        <span class="clock__city">Lagos</span><span class="clock__time">--:--</span>
+      </div>
+      <div class="clock" data-tz="Europe/London">
+        <span class="clock__city">London</span><span class="clock__time">--:--</span>
+      </div>
+      <div class="clock" data-tz="Asia/Dubai">
+        <span class="clock__city">Dubai</span><span class="clock__time">--:--</span>
+      </div>
+      <div class="clock" data-tz="America/New_York">
+        <span class="clock__city">New York</span><span class="clock__time">--:--</span>
+      </div>
+      <div class="clock" data-tz="Asia/Singapore">
+        <span class="clock__city">Singapore</span><span class="clock__time">--:--</span>
+      </div>
+      <span class="strip__note">Corridor hours</span>
+    </div>
+
+    <div class="strip__row" aria-label="Indicative market levels">
+      <div class="quote" data-sym="DJI">
+        <span class="quote__sym">Dow</span><span class="quote__px">—</span><span class="quote__ch">—</span>
+      </div>
+      <div class="quote" data-sym="SPX">
+        <span class="quote__sym">S&amp;P 500</span><span class="quote__px">—</span><span class="quote__ch">—</span>
+      </div>
+      <div class="quote" data-sym="IXIC">
+        <span class="quote__sym">Nasdaq</span><span class="quote__px">—</span><span class="quote__ch">—</span>
+      </div>
+      <span class="strip__note" id="mktNote">Indicative · delayed</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4.5 27H27.5" stroke="rgba(233,234,230,.24)" stroke-width="1.4"/>
+        <path d="M8.5 23.6C8.5 14 13.5 10.9 21.6 10.9" fill="none" stroke="#4FA9A4" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="8.5" cy="27" r="3.2" fill="#4FA9A4"/>
+        <circle cx="25" cy="8" r="3.1" fill="none" stroke="#E9EAE6" stroke-width="2"/>
+      </svg>
+      <span>
+        <span class="brand__txt">TBD</span>
+        <span class="brand__sub" style="display:block">Advisory Limited</span>
+      </span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#firm">The firm</a>
+      <a href="#practice">Practice</a>
+      <a href="#corridors">Corridors</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact" class="btn">Start a conversation</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<main id="top">
+<section class="hero meridian-field">
+  <div class="meridians" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <div class="hero__kicker rv">
+          <span class="tag tag--accent">Independent Advisory</span>
+          <span class="rule"></span>
+          <span class="tag muted">Lagos, Nigeria</span>
+        </div>
+        <h1 class="h-xl rv" data-d="1">Capital moves.<br>We know <em>which way</em>.</h1>
+        <p class="lede hero__lede rv" data-d="2">
+          TBD is an independent advisory firm. We raise capital, shape
+          strategy, and read the ground for enterprises and multinationals operating
+          across African and international markets — the work that happens before a
+          decision is announced.
+        </p>
+        <div class="hero__cta rv" data-d="3">
+          <a href="#contact" class="btn btn--solid">Start a conversation</a>
+          <a href="#practice" class="btn">See what we do</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats rv" data-d="3">
+      <!-- FIGURES TO CONFIRM against the current site before publishing -->
+      <div class="stat">
+        <div class="stat__n">20<sup>+</sup></div>
+        <div class="stat__l">Years combined<br>leadership</div>
+      </div>
+      <div class="stat">
+        <div class="stat__n">15<sup>+</sup></div>
+        <div class="stat__l">International<br>jurisdictions</div>
+      </div>
+      <div class="stat">
+        <div class="stat__n">60<sup>+</sup></div>
+        <div class="stat__l">Mandates<br>advised</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE FIRM ═══ -->
+<section class="band band--chalk meridian-field" id="firm">
+  <div class="meridians" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag tag--accent">The firm</span>
+      <h2 class="h-lg">Small by design.<br>Senior by default.</h2>
+    </div>
+
+    <div class="firm">
+      <div class="prose rv">
+        <p class="firm__pull">Every mandate is run by the people who won it. <span>No handover, no bench.</span></p>
+        <p style="margin-top:26px">
+          We were built for a specific gap: companies with real ambition across borders,
+          advised either by global firms who do not know the ground, or by local firms
+          who cannot follow the capital out. We do both halves.
+        </p>
+        <p>
+          Independence is the point. We hold no balance sheet, distribute no product, and
+          take no position in the outcomes we advise on. What we sell is judgement, and
+          judgement is worthless the moment it is for sale twice.
+        </p>
+      </div>
+
+      <div class="rv" data-d="1">
+        <dl class="marks">
+          <div class="mark">
+            <dt>Independent</dt>
+            <dd>No lending book, no distribution arm, no product to place. Our advice has one client.</dd>
+          </div>
+          <div class="mark">
+            <dt>Senior-led</dt>
+            <dd>Partners on the file from first meeting to close. Teams stay deliberately small.</dd>
+          </div>
+          <div class="mark">
+            <dt>On the ground</dt>
+            <dd>Regulators, operators, and counterparties we know personally, not by reputation.</dd>
+          </div>
+          <div class="mark">
+            <dt>Discreet</dt>
+            <dd>Most of our work is never announced. Client names are given on request only.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRACTICE ═══ -->
+<section class="band band--chalk" id="practice" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag tag--accent">Practice</span>
+      <h2 class="h-lg">Six things we are asked for.</h2>
+    </div>
+
+    <div class="practice" id="practiceRows">
+      <div class="prow" data-open="true">
+        <button class="prow__btn" aria-expanded="true">
+          <span class="prow__ref">P/01</span>
+          <span class="prow__ttl">Capital advisory</span>
+          <span class="prow__mk" aria-hidden="true"></span>
+        </button>
+        <div class="prow__body"><div class="prow__inner"><div class="prow__pad">
+          <p>We raise money and we tell you when not to. Debt, equity, mezzanine and
+            blended structures — sized to what the business can actually carry, placed
+            with investors who understand the market you operate in.</p>
+          <ul class="prow__list">
+            <li>Equity and debt raising</li>
+            <li>Capital structure review</li>
+            <li>Investor identification &amp; outreach</li>
+            <li>Term sheet negotiation</li>
+            <li>Development finance access</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="prow">
+        <button class="prow__btn" aria-expanded="false">
+          <span class="prow__ref">P/02</span>
+          <span class="prow__ttl">Corporate strategy</span>
+          <span class="prow__mk" aria-hidden="true"></span>
+        </button>
+        <div class="prow__body"><div class="prow__inner"><div class="prow__pad">
+          <p>Where to compete and what to stop doing. We work with boards and executive
+            teams on the decisions that set the next five years — usually the ones that
+            have been deferred twice already.</p>
+          <ul class="prow__list">
+            <li>Growth &amp; portfolio strategy</li>
+            <li>Business model review</li>
+            <li>Board &amp; executive advisory</li>
+            <li>Performance turnaround</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="prow">
+        <button class="prow__btn" aria-expanded="false">
+          <span class="prow__ref">P/03</span>
+          <span class="prow__ttl">Cross-border intelligence</span>
+          <span class="prow__mk" aria-hidden="true"></span>
+        </button>
+        <div class="prow__body"><div class="prow__inner"><div class="prow__pad">
+          <p>The information that does not appear in a data room: who actually decides,
+            which approvals move and which stall, what a counterparty's last three deals
+            reveal about how they will behave in this one.</p>
+          <ul class="prow__list">
+            <li>Counterparty &amp; partner diligence</li>
+            <li>Regulatory &amp; political mapping</li>
+            <li>Country and sector risk reads</li>
+            <li>Stakeholder engagement</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="prow">
+        <button class="prow__btn" aria-expanded="false">
+          <span class="prow__ref">P/04</span>
+          <span class="prow__ttl">Transactions &amp; M&amp;A</span>
+          <span class="prow__mk" aria-hidden="true"></span>
+        </button>
+        <div class="prow__body"><div class="prow__inner"><div class="prow__pad">
+          <p>Buy-side and sell-side execution end to end. Valuation, diligence
+            coordination, negotiation and completion — with the cross-border mechanics
+            handled rather than outsourced back to you.</p>
+          <ul class="prow__list">
+            <li>Buy-side &amp; sell-side mandates</li>
+            <li>Valuation &amp; financial modelling</li>
+            <li>Due diligence management</li>
+            <li>Joint ventures &amp; divestments</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="prow">
+        <button class="prow__btn" aria-expanded="false">
+          <span class="prow__ref">P/05</span>
+          <span class="prow__ttl">Market entry</span>
+          <span class="prow__mk" aria-hidden="true"></span>
+        </button>
+        <div class="prow__body"><div class="prow__inner"><div class="prow__pad">
+          <p>For multinationals entering African markets, and for African companies
+            going out. Entity structuring, licensing, local partnership and the first
+            eighteen months of operating reality.</p>
+          <ul class="prow__list">
+            <li>Entry strategy &amp; sizing</li>
+            <li>Entity &amp; tax structuring</li>
+            <li>Licensing &amp; regulatory approvals</li>
+            <li>Local partner selection</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="prow">
+        <button class="prow__btn" aria-expanded="false">
+          <span class="prow__ref">P/06</span>
+          <span class="prow__ttl">Governance &amp; risk</span>
+          <span class="prow__mk" aria-hidden="true"></span>
+        </button>
+        <div class="prow__body"><div class="prow__inner"><div class="prow__pad">
+          <p>What investors and regulators will ask for before they commit. We build
+            the governance a company needs to be fundable, then help it hold.</p>
+          <ul class="prow__list">
+            <li>Board composition &amp; charters</li>
+            <li>Investor-readiness review</li>
+            <li>Compliance &amp; controls design</li>
+            <li>Enterprise risk frameworks</li>
+          </ul>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CORRIDORS — signature diagram ═══ -->
+<section class="band band--night meridian-field" id="corridors">
+  <div class="meridians" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag tag--accent">Corridors</span>
+      <h2 class="h-lg">We work in both directions.</h2>
+    </div>
+
+    <div class="corr">
+      <div class="rv">
+        <svg class="corr__fig" viewBox="0 0 720 280" role="img"
+             aria-label="Diagram of capital corridors running from Lagos to London, New York, Dubai, Singapore and Johannesburg.">
+          <g>
+            <path class="arc" d="M360 232 C 300 120, 180 96, 96 96"/>
+            <path class="arc" d="M360 232 C 288 148, 200 156, 128 168"/>
+            <path class="arc" d="M360 232 C 432 108, 540 84, 624 84"/>
+            <path class="arc" d="M360 232 C 440 156, 528 152, 600 164"/>
+            <path class="arc" d="M360 232 C 380 208, 420 216, 452 226"/>
+          </g>
+          <line class="base" x1="40" y1="232" x2="680" y2="232"/>
+          <circle class="node" cx="96"  cy="96"  r="4"/>
+          <circle class="node" cx="128" cy="168" r="4"/>
+          <circle class="node" cx="624" cy="84"  r="4"/>
+          <circle class="node" cx="600" cy="164" r="4"/>
+          <circle class="node" cx="452" cy="226" r="4"/>
+          <circle class="node node--home" cx="360" cy="232" r="6.5"/>
+          <text x="96"  y="80"  text-anchor="middle">London</text>
+          <text x="128" y="152" text-anchor="middle">New York</text>
+          <text x="624" y="68"  text-anchor="middle">Dubai</text>
+          <text x="600" y="148" text-anchor="middle">Singapore</text>
+          <text x="452" y="210" text-anchor="middle">Johannesburg</text>
+          <text x="360" y="258" text-anchor="middle" class="home">Lagos</text>
+        </svg>
+        <p class="corr__cap">Principal corridors · inbound capital and outbound expansion</p>
+      </div>
+
+      <div class="prose rv" data-d="1">
+        <p>
+          Most advisers pick a side. Global firms bring capital in and misread the
+          ground; local firms know the ground and cannot follow the capital out. The
+          companies we work with need both halves of that trip covered by the same team.
+        </p>
+        <p>
+          Inbound, we act for multinationals and international investors entering
+          Nigerian and West African markets. Outbound, we act for African enterprises
+          raising abroad, acquiring abroad, or listing abroad.
+        </p>
+        <p class="muted" style="font-size:.95rem">
+          The clocks at the top of this page are the practical version of that: our
+          working day runs from the Singapore close to the New York open.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPROACH ═══ -->
+<section class="band band--chalk meridian-field" id="approach">
+  <div class="meridians" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag tag--accent">Approach</span>
+      <h2 class="h-lg">How an engagement runs.</h2>
+    </div>
+
+    <div class="steps rv">
+      <div class="step">
+        <div class="step__n">01</div>
+        <h3>Scope</h3>
+        <p>A working session with your team to establish what the real question is. Often it is not the one in the brief. No fee until this is settled.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">02</div>
+        <h3>Ground</h3>
+        <p>Analysis, modelling and direct enquiry — regulators, operators, counterparties. We report what we find, including when it is inconvenient.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">03</div>
+        <h3>Position</h3>
+        <p>A recommendation with the reasoning exposed, the risks named, and the option you did not ask about set out beside the one you did.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">04</div>
+        <h3>Execute</h3>
+        <p>We stay through completion. Negotiation, documentation, approvals and closing — with the same people who ran the analysis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTORS ═══ -->
+<section class="band band--night" id="sectors">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag tag--accent">Sectors</span>
+      <h2 class="h-lg">Where we have depth.</h2>
+    </div>
+    <ul class="sectors rv">
+      <li>Financial services</li>
+      <li>Energy &amp; power</li>
+      <li>Oil &amp; gas</li>
+      <li>Infrastructure</li>
+      <li>Telecommunications</li>
+      <li>Manufacturing &amp; industrials</li>
+      <li>Agribusiness</li>
+      <li>Healthcare</li>
+      <li>Consumer &amp; retail</li>
+      <li>Real estate</li>
+      <li>Technology</li>
+      <li>Public sector</li>
+    </ul>
+    <p class="muted rv" data-d="1" style="margin-top:34px;max-width:60ch">
+      Depth means people on the team who have operated in the sector, not a slide
+      describing it. Where we do not have that, we say so and decline.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="band band--chalk meridian-field" id="contact">
+  <div class="meridians" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag tag--accent">Contact</span>
+      <h2 class="h-lg">Start a conversation.</h2>
+    </div>
+
+    <div class="contact">
+      <div class="prose rv">
+        <p class="lede">
+          Tell us the decision in front of you. First conversations are confidential,
+          without obligation, and usually short.
+        </p>
+        <p class="muted" style="margin-top:24px;font-size:.96rem">
+          If it is a live transaction, say so in the first line — we will respond
+          the same working day.
+        </p>
+        <a href="mailto:info@tbd.example" class="btn btn--solid" style="margin-top:30px">Email the firm</a>
+      </div>
+
+      <div class="rv" data-d="1">
+        <dl class="cdl">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:info@tbd.example">info@tbd.example</a></dd>
+          </div>
+          <div>
+            <dt>Telephone</dt>
+            <dd><a href="tel:+2340000000000">+234 (0) 000 000 0000</a></dd>
+          </div>
+          <div>
+            <dt>Office</dt>
+            <dd>Lagos, Nigeria</dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>Mon–Fri, 08:00–18:00 WAT</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <div class="brand" style="align-items:flex-start">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" style="margin-top:2px">
+            <path d="M4.5 27H27.5" stroke="rgba(233,234,230,.24)" stroke-width="1.4"/>
+            <path d="M8.5 23.6C8.5 14 13.5 10.9 21.6 10.9" fill="none" stroke="#4FA9A4" stroke-width="2.1" stroke-linecap="round"/>
+            <circle cx="8.5" cy="27" r="3.2" fill="#4FA9A4"/>
+            <circle cx="25" cy="8" r="3.1" fill="none" stroke="#E9EAE6" stroke-width="2"/>
+          </svg>
+          <span>
+            <span class="brand__txt">TBD</span>
+            <span class="brand__sub" style="display:block">Advisory Limited</span>
+          </span>
+        </div>
+        <p class="muted" style="margin-top:20px;max-width:36ch;font-size:.95rem">
+          Capital, strategy, and cross-border intelligence for enterprises and
+          multinationals.
+        </p>
+      </div>
+
+      <div>
+        <nav class="foot__nav">
+          <a href="#firm">The firm</a>
+          <a href="#practice">Practice</a>
+          <a href="#corridors">Corridors</a>
+          <a href="#approach">Approach</a>
+          <a href="#sectors">Sectors</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <p class="foot__legal">
+          Market levels shown on this site are indicative and delayed. They are provided
+          for general information only, do not constitute investment advice, an offer, or
+          a recommendation, and must not be relied upon for any transaction or valuation
+          decision. Nothing on this site creates an advisory relationship.
+        </p>
+      </div>
+    </div>
+
+    <div class="foot__base">
+      <span>© <span id="yr">2026</span> TBD Advisory Limited</span>
+      <span>Registered in Nigeria</span>
+      <span>All rights reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── year ───────────────────────────────────────────── */
+  var yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  /* ── mobile nav ─────────────────────────────────────── */
+  var tog = document.getElementById('navToggle'),
+      links = document.getElementById('navLinks');
+  if (tog && links) {
+    tog.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      tog.setAttribute('aria-expanded', String(open));
+      tog.textContent = open ? 'Close' : 'Menu';
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open');
+        tog.setAttribute('aria-expanded', 'false');
+        tog.textContent = 'Menu';
+      }
+    });
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     MERIDIAN CLOCKS
+     Real local time, read from the visitor's own device clock
+     and converted per IANA zone. No network call, no licence,
+     nothing fabricated.
+     ═══════════════════════════════════════════════════════ */
+  var clocks = [].slice.call(document.querySelectorAll('.clock'));
+
+  function fmt(tz, opts) {
+    try { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: tz }, opts)).format(new Date()); }
+    catch (e) { return null; }
+  }
+
+  function tickClocks() {
+    clocks.forEach(function (el) {
+      var tz = el.getAttribute('data-tz');
+      var t = fmt(tz, { hour: '2-digit', minute: '2-digit', hour12: false });
+      var timeEl = el.querySelector('.clock__time');
+      if (!t) { if (timeEl) timeEl.textContent = '--:--'; return; }
+      if (timeEl) timeEl.textContent = t;
+
+      // mark cities currently inside working hours (08:00–18:00 local)
+      var h = parseInt(t.slice(0, 2), 10);
+      var day = fmt(tz, { weekday: 'short' });
+      var weekend = day === 'Sat' || day === 'Sun';
+      el.classList.toggle('clock--day', !weekend && h >= 8 && h < 18);
+    });
+  }
+  tickClocks();
+  setInterval(tickClocks, 15000);
+
+  /* ═══════════════════════════════════════════════════════
+     MARKET STRIP
+     Levels are fetched from a server-side endpoint that holds
+     the data-provider key and caches upstream responses.
+     Set MARKET.endpoint to that URL.
+
+     Until an endpoint is configured — or if the request fails —
+     the strip shows em dashes. Figures are never simulated,
+     interpolated, or carried over from a previous session.
+
+     Expected JSON shape:
+       { "updated": "2026-08-18T09:15:00Z",
+         "sources": ["Provider"],
+         "quotes": { "DJI": { "price": 44210.11, "changePct": 0.42 }, ... } }
+     ═══════════════════════════════════════════════════════ */
+  var MARKET = {
+    endpoint: '',        // e.g. 'https://markets.your-worker.workers.dev/'
+    refreshMs: 300000    // 5 minutes
+  };
+
+  var noteEl = document.getElementById('mktNote');
+  function setNote(t) { if (noteEl) noteEl.textContent = t; }
+
+  function renderQuotes(data) {
+    Object.keys(data.quotes || {}).forEach(function (sym) {
+      var row = document.querySelector('.quote[data-sym="' + sym + '"]');
+      if (!row) return;
+      var q = data.quotes[sym];
+      if (!q || typeof q.price !== 'number') return;
+
+      row.querySelector('.quote__px').textContent =
+        q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      var ch = row.querySelector('.quote__ch');
+      if (typeof q.changePct === 'number') {
+        var up = q.changePct >= 0;
+        ch.textContent = (up ? '▲' : '▼') + ' ' + Math.abs(q.changePct).toFixed(2) + '%';
+        ch.classList.remove('is-up', 'is-down');
+        ch.classList.add(up ? 'is-up' : 'is-down');
+      }
+    });
+  }
+
+  function refreshMarket() {
+    if (!MARKET.endpoint) { setNote('Indicative · delayed'); return; }
+    fetch(MARKET.endpoint, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        renderQuotes(data);
+        var t = data.updated ? new Date(data.updated) : new Date();
+        var src = (data.sources && data.sources.length) ? ' · ' + data.sources.join(', ') : '';
+        setNote('Indicative · delayed · ' +
+          t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + src);
+      })
+      .catch(function () { setNote('Indicative · data unavailable'); });
+  }
+  refreshMarket();
+  setInterval(refreshMarket, MARKET.refreshMs);
+
+  /* ── practice accordion ─────────────────────────────── */
+  var rows = [].slice.call(document.querySelectorAll('.prow'));
+  rows.forEach(function (row) {
+    var btn = row.querySelector('.prow__btn');
+    btn.addEventListener('click', function () {
+      var open = row.getAttribute('data-open') === 'true';
+      rows.forEach(function (r) {
+        r.setAttribute('data-open', 'false');
+        r.querySelector('.prow__btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!open) {
+        row.setAttribute('data-open', 'true');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* ── scroll reveal ──────────────────────────────────── */
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (n) { n.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (n) { io.observe(n); });
+  }
+})();
+</script>
+</body>
+</html>
