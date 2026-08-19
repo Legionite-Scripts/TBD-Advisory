@@ -21,9 +21,10 @@ php -S localhost:8000           # PHP
 
 ## Opening index.html directly
 
-Double-clicking works and the page renders — but a local server is better.
-Some browsers restrict `fetch` on `file://`, which is what the market strip
-uses once you point it at an endpoint.
+Double-clicking works and most of the page renders — but a local server is
+better. Some browsers restrict `fetch` on `file://`, and the market strip needs
+it to reach the Worker; on `file://` you may get an empty strip reading
+"Indicative · data unavailable". The clocks work either way.
 
 ## Editing
 

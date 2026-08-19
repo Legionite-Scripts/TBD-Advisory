@@ -108,9 +108,31 @@ a{color:inherit}
 .strip{background:var(--night);color:var(--chalk);font-family:var(--mono);
   font-size:11px;position:relative;z-index:60}
 .strip__row{display:flex;align-items:center;gap:clamp(14px,2.4vw,30px);
-  padding-block:9px;overflow-x:auto;scrollbar-width:none}
-.strip__row::-webkit-scrollbar{display:none}
+  padding-block:9px}
 .strip__row + .strip__row{border-top:1px solid var(--rule-night)}
+
+/* The lane clips; the track inside it is what moves. Where the content fits,
+   the lane is an ordinary hand-scrollable strip. Where it does not — nine
+   cities on a phone, a dozen indices at any width — setupDrift clones the set
+   once and the track drifts at a constant speed, so every entry comes round
+   instead of sitting off the right edge behind a scrollbar nobody can see. */
+.strip__lane{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.strip__lane::-webkit-scrollbar{display:none}
+.strip__track{display:flex;align-items:center;width:max-content}
+#clockTrack{gap:clamp(12px,1.8vw,26px)}
+#quoteTrack{gap:clamp(14px,2.4vw,30px)}
+
+.strip__lane.is-drifting{overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.is-drifting .strip__track{animation:strip-drift var(--drift-dur,60s) linear infinite;
+  will-change:transform}
+.is-drifting:hover .strip__track,
+.is-drifting .strip__track.is-held{animation-play-state:paused}
+@keyframes strip-drift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(calc(var(--drift,0px) * -1),0,0)}
+}
 
 .clock{display:flex;align-items:baseline;gap:8px;flex:0 0 auto;position:relative;padding-left:14px}
 .clock::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
@@ -331,6 +353,8 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .strip__lane.is-drifting{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .is-drifting .strip__track{animation:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
   .rv{opacity:1;transform:none}
@@ -343,33 +367,46 @@ a{color:inherit}
 <div class="strip">
   <div class="wrap">
     <div class="strip__row" id="clockRow" aria-label="Local time across the firm's principal corridors">
-      <div class="clock clock--home" data-tz="Africa/Lagos">
-        <span class="clock__city">Lagos</span><span class="clock__time">--:--</span>
-      </div>
-      <div class="clock" data-tz="Europe/London">
-        <span class="clock__city">London</span><span class="clock__time">--:--</span>
-      </div>
-      <div class="clock" data-tz="Asia/Dubai">
-        <span class="clock__city">Dubai</span><span class="clock__time">--:--</span>
-      </div>
-      <div class="clock" data-tz="America/New_York">
-        <span class="clock__city">New York</span><span class="clock__time">--:--</span>
-      </div>
-      <div class="clock" data-tz="Asia/Singapore">
-        <span class="clock__city">Singapore</span><span class="clock__time">--:--</span>
+      <div class="strip__lane">
+        <div class="strip__track" id="clockTrack">
+          <div class="clock clock--home" data-tz="Africa/Lagos">
+            <span class="clock__city">Lagos</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Europe/London">
+            <span class="clock__city">London</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Asia/Dubai">
+            <span class="clock__city">Dubai</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="America/New_York">
+            <span class="clock__city">New York</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Asia/Singapore">
+            <span class="clock__city">Singapore</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Asia/Kolkata">
+            <span class="clock__city">Mumbai</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Asia/Shanghai">
+            <span class="clock__city">Shanghai</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Asia/Seoul">
+            <span class="clock__city">Seoul</span><span class="clock__time">--:--</span>
+          </div>
+          <div class="clock" data-tz="Asia/Tokyo">
+            <span class="clock__city">Tokyo</span><span class="clock__time">--:--</span>
+          </div>
+        </div>
       </div>
       <span class="strip__note">Corridor hours</span>
     </div>
 
-    <div class="strip__row" aria-label="Indicative market levels">
-      <div class="quote" data-sym="DJI">
-        <span class="quote__sym">Dow</span><span class="quote__px">—</span><span class="quote__ch">—</span>
-      </div>
-      <div class="quote" data-sym="SPX">
-        <span class="quote__sym">S&amp;P 500</span><span class="quote__px">—</span><span class="quote__ch">—</span>
-      </div>
-      <div class="quote" data-sym="IXIC">
-        <span class="quote__sym">Nasdaq</span><span class="quote__px">—</span><span class="quote__ch">—</span>
+    <!-- Levels are built by JS from MARKET_INSTRUMENTS in the script block
+         below; the lane stays empty until the Worker answers, so an outage
+         reads as a shorter strip rather than a stale or invented level. -->
+    <div class="strip__row" id="marketRow" aria-label="Indicative market levels">
+      <div class="strip__lane">
+        <div class="strip__track" id="quoteTrack"></div>
       </div>
       <span class="strip__note" id="mktNote">Indicative · delayed</span>
     </div>
@@ -867,15 +904,15 @@ a{color:inherit}
      and converted per IANA zone. No network call, no licence,
      nothing fabricated.
      ═══════════════════════════════════════════════════════ */
-  var clocks = [].slice.call(document.querySelectorAll('.clock'));
-
   function fmt(tz, opts) {
     try { return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: tz }, opts)).format(new Date()); }
     catch (e) { return null; }
   }
 
   function tickClocks() {
-    clocks.forEach(function (el) {
+    // Re-read each pass: the drift clones below are added after load and
+    // must keep the same time as the originals they stand in for.
+    [].slice.call(document.querySelectorAll('.clock')).forEach(function (el) {
       var tz = el.getAttribute('data-tz');
       var t = fmt(tz, { hour: '2-digit', minute: '2-digit', hour12: false });
       var timeEl = el.querySelector('.clock__time');
@@ -893,46 +930,177 @@ a{color:inherit}
   setInterval(tickClocks, 15000);
 
   /* ═══════════════════════════════════════════════════════
+     STRIP DRIFT
+     Both strip lanes carry more than a narrow viewport can hold —
+     nine meridians, a dozen indices. Any lane whose track is wider
+     than the space it has gets its set cloned once and drifts at a
+     constant speed, so every entry comes round on its own. A lane
+     that fits is left perfectly still. Speed is derived from the
+     measured width, so a longer strip scrolls for longer rather
+     than faster. Touch or hover holds it; motion-sensitive visitors
+     get a static lane they can scroll by hand instead.
+     ═══════════════════════════════════════════════════════ */
+  var DRIFT_PX_PER_SEC = 32;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var lanes = [].slice.call(document.querySelectorAll('.strip__lane'));
+
+  function syncDrift(lane) {
+    var track = lane.querySelector('.strip__track');
+    if (!track) return;
+
+    // Reset first: measurement is only meaningful against the real set.
+    lane.classList.remove('is-drifting');
+    track.style.removeProperty('--drift');
+    track.style.removeProperty('--drift-dur');
+    [].slice.call(track.querySelectorAll('[data-ghost]')).forEach(function (g) {
+      track.removeChild(g);
+    });
+
+    if (reduceMotion.matches) return;
+
+    var originals = [].slice.call(track.children);
+    if (!originals.length) return;
+    if (track.scrollWidth <= lane.clientWidth + 2) return;   // it fits — leave it still
+
+    originals.forEach(function (el) {
+      var ghost = el.cloneNode(true);
+      ghost.setAttribute('data-ghost', '');
+      ghost.setAttribute('aria-hidden', 'true');
+      track.appendChild(ghost);
+    });
+
+    lane.classList.add('is-drifting');
+
+    // Travel exactly one set-length, so the clone lands where the
+    // original stood and the loop has no visible seam.
+    var distance = track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    if (distance <= 0) { lane.classList.remove('is-drifting'); return; }
+
+    track.style.setProperty('--drift', distance + 'px');
+    track.style.setProperty('--drift-dur',
+      Math.max(24, Math.round(distance / DRIFT_PX_PER_SEC)) + 's');
+  }
+
+  function syncAllDrift() { lanes.forEach(syncDrift); }
+
+  lanes.forEach(function (lane) {
+    function hold(on) {
+      var track = lane.querySelector('.strip__track');
+      if (track) track.classList.toggle('is-held', on);
+    }
+    lane.addEventListener('touchstart',  function () { hold(true);  }, { passive: true });
+    lane.addEventListener('touchend',    function () { hold(false); }, { passive: true });
+    lane.addEventListener('touchcancel', function () { hold(false); }, { passive: true });
+  });
+
+  var driftTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(driftTimer);
+    driftTimer = setTimeout(syncAllDrift, 180);
+  });
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncAllDrift);
+  // Web fonts land after first paint and change every measurement.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncAllDrift);
+  syncAllDrift();
+
+  /* ═══════════════════════════════════════════════════════
      MARKET STRIP
-     Levels are fetched from a server-side endpoint that holds
-     the data-provider key and caches upstream responses.
-     Set MARKET.endpoint to that URL.
+     Levels come from the qs-markets Cloudflare Worker — the same
+     deployment that backs the questsandsolutions.org reel (source:
+     quests-and-solutions/worker.js). It fronts Yahoo's chart endpoint,
+     which sends no CORS headers, normalises the payload and caches for
+     five minutes, so a busy page costs one upstream call rather than many.
 
-     Until an endpoint is configured — or if the request fails —
-     the strip shows em dashes. Figures are never simulated,
-     interpolated, or carried over from a previous session.
+     Nothing here is simulated, interpolated, or carried over from a
+     previous session. A symbol the Worker cannot source comes back
+     ok:false and is skipped, so an outage shortens the strip instead of
+     showing a stale level. If the whole request fails the strip stays
+     empty and the note says so.
 
-     Expected JSON shape:
-       { "updated": "2026-08-18T09:15:00Z",
-         "sources": ["Provider"],
-         "quotes": { "DJI": { "price": 44210.11, "changePct": 0.42 }, ... } }
+     Response shape:
+       { "updated": "2026-08-19T15:19:59Z", "delayed": true,
+         "sources": ["Yahoo"],
+         "quotes": { "DJI": { "label", "price", "changePct", "ok" }, ... } }
      ═══════════════════════════════════════════════════════ */
   var MARKET = {
-    endpoint: '',        // e.g. 'https://markets.your-worker.workers.dev/'
-    refreshMs: 300000    // 5 minutes
+    endpoint: 'https://qs-markets.iamisaacpeace.workers.dev/',
+    refreshMs: 300000    // 5 minutes — matches the Worker's own cache window
   };
+
+  /* Reading order follows the corridors: home market first, then London,
+     New York, continental Europe, and the Asian sessions that open the day.
+     Keys must match the ones the Worker returns. The same Worker also
+     carries FX — USDNGN, EURUSD, USDJPY, GBPUSD, USDCNY, USDCAD, AUDUSD,
+     USDCHF, EURJPY, GBPJPY, EURGBP — add any of them to this list to
+     have them appear. */
+  var MARKET_INSTRUMENTS = [
+    { key: 'NGXASI', label: 'NGX ASI' },
+    { key: 'FTSE',   label: 'FTSE 100' },
+    { key: 'DJI',    label: 'Dow Jones' },
+    { key: 'SPX',    label: 'S&P 500' },
+    { key: 'IXIC',   label: 'Nasdaq' },
+    { key: 'GDAXI',  label: 'DAX' },
+    { key: 'FCHI',   label: 'CAC 40' },
+    { key: 'N100',   label: 'Euronext 100' },
+    { key: 'N225',   label: 'Nikkei 225' },
+    { key: 'HSI',    label: 'Hang Seng' },
+    { key: 'SSEC',   label: 'Shanghai Composite' }
+  ];
 
   var noteEl = document.getElementById('mktNote');
   function setNote(t) { if (noteEl) noteEl.textContent = t; }
 
-  function renderQuotes(data) {
-    Object.keys(data.quotes || {}).forEach(function (sym) {
-      var row = document.querySelector('.quote[data-sym="' + sym + '"]');
-      if (!row) return;
-      var q = data.quotes[sym];
-      if (!q || typeof q.price !== 'number') return;
+  // Index levels read better at two decimals; FX crosses need four.
+  function fmtLevel(price) {
+    var dp = Math.abs(price) < 10 ? 4 : 2;
+    return price.toLocaleString('en-US',
+      { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
 
-      row.querySelector('.quote__px').textContent =
-        q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function buildQuote(label, q) {
+    var item = document.createElement('div');
+    item.className = 'quote';
 
-      var ch = row.querySelector('.quote__ch');
-      if (typeof q.changePct === 'number') {
-        var up = q.changePct >= 0;
-        ch.textContent = (up ? '▲' : '▼') + ' ' + Math.abs(q.changePct).toFixed(2) + '%';
-        ch.classList.remove('is-up', 'is-down');
-        ch.classList.add(up ? 'is-up' : 'is-down');
-      }
+    var sym = document.createElement('span');
+    sym.className = 'quote__sym';
+    sym.textContent = label;
+
+    var px = document.createElement('span');
+    px.className = 'quote__px';
+    px.textContent = fmtLevel(q.price);
+
+    var ch = document.createElement('span');
+    ch.className = 'quote__ch';
+    if (typeof q.changePct === 'number') {
+      var up = q.changePct >= 0;
+      ch.textContent = (up ? '▲' : '▼') + ' ' + Math.abs(q.changePct).toFixed(2) + '%';
+      ch.classList.add(up ? 'is-up' : 'is-down');
+    } else {
+      ch.textContent = '—';
+    }
+
+    item.appendChild(sym);
+    item.appendChild(px);
+    item.appendChild(ch);
+    return item;
+  }
+
+  function renderQuotes(quotes) {
+    var track = document.getElementById('quoteTrack');
+    if (!track) return 0;
+
+    track.textContent = '';   // clears the drift clones along with the old set
+    var shown = 0;
+
+    MARKET_INSTRUMENTS.forEach(function (inst) {
+      var q = quotes[inst.key];
+      if (!q || q.ok === false || typeof q.price !== 'number' || !isFinite(q.price)) return;
+      track.appendChild(buildQuote(inst.label || q.label, q));
+      shown++;
     });
+
+    syncAllDrift();   // the strip just changed width — re-measure the drift
+    return shown;
   }
 
   function refreshMarket() {
@@ -940,7 +1108,8 @@ a{color:inherit}
     fetch(MARKET.endpoint, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        renderQuotes(data);
+        var shown = renderQuotes(data.quotes || {});
+        if (!shown) { setNote('Indicative · data unavailable'); return; }
         var t = data.updated ? new Date(data.updated) : new Date();
         var src = (data.sources && data.sources.length) ? ' · ' + data.sources.join(', ') : '';
         setNote('Indicative · delayed · ' +

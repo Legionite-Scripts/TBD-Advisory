@@ -58,29 +58,57 @@ sections over a dark frame, teal instead of gold.
 
 ## The market strip
 
-`MARKET.endpoint` in the script block is empty. While it is empty — or if the
-request fails — the strip renders em dashes and reads "Indicative · delayed".
-
-Figures are never simulated, interpolated, or carried over from a previous
-session. Point `endpoint` at a server-side worker that holds the provider key
-and returns:
+`MARKET.endpoint` points at the **qs-markets Cloudflare Worker** — the same
+deployment that backs the questsandsolutions.org reel, source in
+`quests-and-solutions/worker.js`. It fronts Yahoo's chart endpoint (which sends
+no CORS headers), normalises the payload, and caches for five minutes, so a busy
+page costs one upstream call rather than many. It returns:
 
 ```json
 {
-  "updated": "2026-08-18T09:15:00Z",
-  "sources": ["Provider"],
-  "quotes": { "DJI": { "price": 44210.11, "changePct": 0.42 } }
+  "updated": "2026-08-19T15:19:59Z",
+  "delayed": true,
+  "sources": ["Yahoo"],
+  "quotes": { "DJI": { "label": "Dow Jones", "price": 53594.13,
+                       "changePct": -0.33, "ok": true } }
 }
 ```
+
+Which levels appear, and in what order, is `MARKET_INSTRUMENTS` in the script
+block — home market first, then London, New York, continental Europe, and the
+Asian sessions. The same Worker also carries FX (`USDNGN`, `EURUSD`, `USDJPY`,
+`GBPUSD`, `USDCNY`, `USDCAD`, `AUDUSD`, `USDCHF`, `EURJPY`, `GBPJPY`,
+`EURGBP`) — add a key to that list to have it show.
+
+Figures are never simulated, interpolated, or carried over from a previous
+session. A symbol the Worker cannot source comes back `ok:false` and is skipped,
+so an outage shortens the strip rather than showing a stale level. NGX ASI is in
+the list and currently resolves `ok:false` — Yahoo retired `^NGSEINDX` and there
+is no free public feed at present; it will reappear on its own if a source
+returns. If the whole request fails, the strip stays empty and the note reads
+"Indicative · data unavailable".
 
 The footer already carries the indicative/delayed/not-investment-advice
 disclaimer that displaying market data requires.
 
 ## The clocks
 
-Read from the visitor's own device clock and converted per IANA zone via
-`Intl.DateTimeFormat`. No network call, no licence, nothing fabricated. The dot
-lights up when a city is inside working hours (08:00–18:00 local, weekdays).
+Nine meridians: Lagos, London, Dubai, New York, Singapore, Mumbai, Shanghai,
+Seoul, Tokyo. Read from the visitor's own device clock and converted per IANA
+zone via `Intl.DateTimeFormat`. No network call, no licence, nothing fabricated.
+The dot lights up when a city is inside working hours (08:00–18:00 local,
+weekdays). Add or remove a city by editing the markup in `#clockTrack` — the
+zone is the `data-tz` attribute, and Mumbai's is `Asia/Kolkata`.
+
+## The drifting strips
+
+Either strip row auto-scrolls when its contents are wider than the space they
+have — always true of the market row, and true of the clocks on a phone. The
+lane clones its set once and drifts by exactly one set-length, so the loop has
+no seam; speed is constant (`DRIFT_PX_PER_SEC`, 32px/s), so a longer strip
+scrolls for longer rather than faster. Hover or touch holds it. A lane whose
+contents fit stays perfectly still. Visitors who ask for reduced motion get a
+static lane they can scroll by hand instead.
 
 ## Before publishing — needs your confirmation
 
